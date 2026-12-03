@@ -1,0 +1,9 @@
+{
+  "name": "rapp1003-statistics-tutor",
+  "version": "1.0.0",
+  "description": "Practice-question tutor with instant feedback for RAPP1003 Fundamentals of Statistical Analysis",
+  "private": true,
+  "scripts": {
+    "test": "node test/run-tests.js"
+  }
+}

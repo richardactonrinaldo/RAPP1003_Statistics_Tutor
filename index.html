@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RAPP1003 Statistics Tutor</title>
+  <meta name="description" content="Practice questions with instant feedback for RAPP1003 Fundamentals of Statistical Analysis.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">&Sigma;</span>
+      <div>
+        <h1>RAPP1003 Statistics Tutor</h1>
+        <p class="tagline">Fundamentals of Statistical Analysis &middot; practice with instant feedback</p>
+      </div>
+    </div>
+    <label class="module-select-wrap">
+      <span class="sr-only">Choose a module</span>
+      <select id="moduleSelect"></select>
+    </label>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" aria-label="Modules">
+      <h2>Modules</h2>
+      <ol id="moduleList" class="module-list"></ol>
+      <button id="resetProgress" class="link-btn" type="button">Reset my progress</button>
+    </nav>
+
+    <main id="main" tabindex="-1">
+      <section id="welcome" class="card welcome">
+        <h2>Welcome</h2>
+        <p>This tutor gives you unlimited practice questions for each module of the course. Every question uses fresh numbers, so you can practise as often as you like.</p>
+        <ol>
+          <li><strong>Choose a module</strong> from the list.</li>
+          <li><strong>Work the question</strong> by hand, in Excel or in SPSS. Use <em>Hint</em> if you are stuck.</li>
+          <li><strong>Submit your answers.</strong> Each part is marked, with feedback on common mistakes and a full worked solution.</li>
+        </ol>
+        <p class="note">Tips: don&rsquo;t round until your final answer, and give answers to at least 2 decimal places (4 for probabilities). Your progress is saved in this browser only.</p>
+        <p class="note">The tutor is for practice. It does not replace your applied tasks or milestone quizzes on Blackboard.</p>
+      </section>
+
+      <section id="moduleView" hidden>
+        <div class="module-head">
+          <div>
+            <p class="eyebrow" id="moduleEyebrow"></p>
+            <h2 id="moduleTitle"></h2>
+            <p class="objective" id="moduleObjective"></p>
+          </div>
+          <div class="module-stats" id="moduleStats" aria-live="polite"></div>
+        </div>
+
+        <article class="card question" id="questionCard">
+          <header class="q-head">
+            <h3 id="qTitle"></h3>
+            <span class="q-from" id="qFrom"></span>
+          </header>
+          <div id="qContext" class="q-context"></div>
+
+          <form id="answerForm" novalidate>
+            <ol id="qParts" class="parts"></ol>
+            <div class="actions">
+              <button type="submit" class="btn primary" id="submitBtn">Submit answers</button>
+              <button type="button" class="btn" id="hintBtn" aria-expanded="false" aria-controls="hintBox">Hint</button>
+              <button type="button" class="btn" id="retryBtn" hidden>Try again</button>
+              <button type="button" class="btn" id="showBtn" hidden>Show solution</button>
+              <button type="button" class="btn ghost" id="newBtn">New question &rarr;</button>
+            </div>
+          </form>
+
+          <div id="hintBox" class="hint" hidden></div>
+          <div id="result" class="result" hidden aria-live="polite"></div>
+          <details id="solution" class="solution" hidden>
+            <summary>Worked solution</summary>
+            <ol id="solutionSteps"></ol>
+          </details>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer">
+    RAPP1003 Fundamentals of Statistical Analysis &middot; practice tool &middot; statistical tables: z, t and &chi;&sup2; values are computed to match the printed tables.
+  </footer>
+
+  <script src="js/stats.js"></script>
+  <script src="js/modules.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
