@@ -447,37 +447,7 @@
   ];
 
   // =====================================================================
-  // Module 8 — Introduction to SPSS (concept bank)
-  // =====================================================================
-  const spssBank = [
-    ['In SPSS, where do you define a variable’s name, label, value labels and measurement level?', 'Variable View', ['Data View', 'Output Viewer', 'Syntax Editor']],
-    ['In SPSS Data View, each row represents…', 'One case (e.g., one participant)', ['One variable', 'One value label', 'One analysis']],
-    ['You coded gender as 1 = Female, 2 = Male, 3 = Another identity. Where do you tell SPSS what the codes mean?', 'Value Labels in Variable View', ['Variable Label in Data View', 'Compute Variable', 'Missing Values in Output']],
-    ['Which menu path produces a frequency table and bar chart?', 'Analyze → Descriptive Statistics → Frequencies', ['Transform → Compute Variable', 'Data → Sort Cases', 'Graphs → Chart Builder → Scatter']],
-    ['You need a new variable TOTAL = Q1 + Q2 + Q3. Which command do you use?', 'Transform → Compute Variable', ['Analyze → Compare Means', 'Data → Define Variable Properties', 'Transform → Recode into Same Variables']],
-    ['Which SPSS measurement level should you assign to "satisfaction (1 = very poor to 5 = very good)"?', 'Ordinal', ['Nominal', 'Scale', 'String']],
-    ['SPSS uses the term "Scale" for which levels of measurement?', 'Interval and ratio', ['Nominal and ordinal', 'Ordinal only', 'Any numeric variable']],
-    ['A participant skipped a question and you entered 99. How do you stop SPSS including 99 in the mean?', 'Declare 99 as a user-missing value in Variable View', ['Delete the variable', 'Change the variable type to String', 'Sort the cases by that variable']],
-    ['Which procedure gives the mean, standard deviation, minimum and maximum for several scale variables at once?', 'Analyze → Descriptive Statistics → Descriptives', ['Analyze → Descriptive Statistics → Crosstabs', 'Transform → Rank Cases', 'Data → Split File']],
-    ['SPSS data files are saved with which extension?', '.sav', ['.spv', '.sps', '.xlsx']],
-    ['The results of your analyses appear in which window (saved as .spv)?', 'Output Viewer', ['Data Editor', 'Variable View', 'Syntax Editor']],
-    ['Which procedure produces a two-way contingency table with a chi-square test?', 'Analyze → Descriptive Statistics → Crosstabs', ['Analyze → Compare Means → Means', 'Analyze → Correlate → Bivariate', 'Transform → Compute Variable']],
-  ];
-  const m8 = [
-    function spssConcepts() {
-      const qs = shuffle(spssBank).slice(0, 4);
-      return {
-        title: 'SPSS fundamentals',
-        context: '<p>Answer these questions about creating and managing an SPSS data file.</p>',
-        parts: qs.map(([q, a, d]) => mc(q, a, d)),
-        hint: 'Variable View defines variables; Data View holds cases in rows. Transform creates or changes variables; Analyze runs statistics.',
-        solution: qs.map(([q, a]) => `${q} → <strong>${a}</strong>`),
-      };
-    },
-  ];
-
-  // =====================================================================
-  // Module 9 — Hypothesis testing and chi-square
+  // Module 8 — Hypothesis testing and chi-square
   // =====================================================================
   function chiOneWay() {
     return retry(() => {
@@ -561,7 +531,7 @@
       ['The alpha level (α = .05) is…', 'The probability of a Type I error we are willing to accept', ['The probability that H₀ is true', 'The probability of a Type II error', 'The effect size']],
       ['If p = .03 and α = .05, you should…', 'Reject H₀', ['Fail to reject H₀', 'Accept H₁ as proven', 'Increase α']],
       ['The null hypothesis states that…', 'There is no effect or no difference in the population', ['The researcher’s prediction is true', 'The sample mean equals zero', 'The result is significant']],
-      ['Why do we say "fail to reject H₀" rather than "accept H₀"?', 'A non-significant result does not prove H₀ is true', ['Because H₀ is always false', 'Because α is too high', 'Because SPSS uses that wording']],
+      ['Why do we say "fail to reject H₀" rather than "accept H₀"?', 'A non-significant result does not prove H₀ is true', ['Because H₀ is always false', 'Because α is too high', 'Because statistics software uses that wording']],
       ['Falsification (Popper) means a scientific hypothesis must be…', 'Capable of being shown false by evidence', ['Proven true by a single study', 'Supported by expert opinion', 'Stated as a null hypothesis']],
     ];
     const qs = shuffle(bank).slice(0, 3);
@@ -573,12 +543,12 @@
       solution: qs.map(([q, a]) => `${q} → <strong>${a}</strong>`),
     };
   }
-  const m9 = [chiOneWay, chiTwoWay, hypothesisLogic];
+  const m8 = [chiOneWay, chiTwoWay, hypothesisLogic];
 
   // =====================================================================
-  // Module 10 — CLT and the z-test
+  // Module 9 — CLT and the z-test
   // =====================================================================
-  const m10 = [
+  const m9 = [
     function zTest() {
       return retry(() => {
         const mu = randInt(60, 120), sigma = randInt(8, 20), n = pick([16, 25, 36, 49, 64, 81, 100]);
@@ -619,7 +589,7 @@
   ];
 
   // =====================================================================
-  // Module 11 — t-test: single mean and paired means
+  // Module 10 — t-test: single mean and paired means
   // =====================================================================
   function tParts(t, df, tails, reject, extra) {
     return [
@@ -631,7 +601,7 @@
       decisionPart(reject),
     ];
   }
-  const m11 = [
+  const m10 = [
     function oneSampleT() {
       return retry(() => {
         const n = randInt(6, 10), mu0 = pick([36.8, 98, 120, 70]);
@@ -699,9 +669,9 @@
   ];
 
   // =====================================================================
-  // Module 12 — t-test for independent means
+  // Module 11 — t-test for independent means
   // =====================================================================
-  const m12 = [
+  const m11 = [
     function independentT() {
       return retry(() => {
         const n1 = randInt(5, 8), n2 = randInt(5, 8);
@@ -776,13 +746,13 @@
     { id: 5, title: 'The Standard Normal Curve', objective: 'Use z-scores and the standard normal curve to find areas and percentiles.', gens: m5 },
     { id: 6, title: 'Correlation and Simple Regression', objective: 'Explain and calculate correlation and simple regression.', gens: m6 },
     { id: 7, title: 'Probability Theory', objective: 'Apply probability theory to two-outcome events: sampling with replacement and independent trials.', gens: m7 },
-    { id: 8, title: 'Introduction to SPSS', objective: 'Create and manage an SPSS data file.', gens: m8 },
-    { id: 9, title: 'Hypothesis Testing and Chi-Square', objective: 'Explain the logic of hypothesis testing and complete one-way and two-way chi-square tests.', gens: m9 },
-    { id: 10, title: 'Hypothesis Testing with Sample Means', objective: 'Apply the Central Limit Theorem and the z-test.', gens: m10 },
-    { id: 11, title: 't-test: Single Mean and Paired Means', objective: 'Complete t-tests for a single mean and for dependent (paired) means.', gens: m11 },
-    { id: 12, title: 't-test: Two Independent Samples', objective: 'Complete the t-test for two independent sample means and choose the appropriate test.', gens: m12 },
+    { id: 8, title: 'Hypothesis Testing and Chi-Square', objective: 'Explain the logic of hypothesis testing and complete one-way and two-way chi-square tests.', gens: m8 },
+    { id: 9, title: 'Hypothesis Testing with Sample Means', objective: 'Apply the Central Limit Theorem and the z-test.', gens: m9 },
+    { id: 10, title: 't-test: Single Mean and Paired Means', objective: 'Complete t-tests for a single mean and for dependent (paired) means.', gens: m10 },
+    { id: 11, title: 't-test: Two Independent Samples', objective: 'Complete the t-test for two independent sample means and choose the appropriate test.', gens: m11 },
   ];
-  modules.push({ id: 13, title: 'Review', objective: 'Mixed practice from Modules 1–12.', gens: [], review: true });
+
+  modules.push({ id: 12, title: 'Review', objective: 'Mixed practice from Modules 1\u201311.', gens: [], review: true });
 
   /**
    * Mark a student's answer for one part.
@@ -830,5 +800,5 @@
     return q;
   }
 
-  root.TutorModules = { modules, generate, markPart, _generators: { m1, m2, m3, m4, m5, m6, m7, m8, m9, m10, m11, m12 } };
+  root.TutorModules = { modules, generate, markPart, _generators: { m1, m2, m3, m4, m5, m6, m7, m8, m9, m10, m11 } };
 })(typeof window !== 'undefined' ? window : globalThis);

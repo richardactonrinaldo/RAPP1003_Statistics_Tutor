@@ -3,7 +3,7 @@
   'use strict';
   const { modules, generate, markPart } = window.TutorModules;
   const $ = (id) => document.getElementById(id);
-  const STORE = 'rapp1003-tutor-progress-v1';
+  const STORE = 'rapp1003-tutor-progress-v2';
 
   // ---------- progress (localStorage, per browser) ----------
   function loadProgress() {
@@ -80,7 +80,7 @@
     counted = false;
     partState = q.parts.map(() => ({ attempts: 0, done: false, correct: false, result: null }));
     $('qTitle').textContent = q.title;
-    $('qFrom').textContent = current.moduleId === 13 ? `From Module ${q.fromModule}` : '';
+    $('qFrom').textContent = current.moduleId === 12 ? `From Module ${q.fromModule}` : '';
     $('qContext').innerHTML = q.context;
     $('hintBox').innerHTML = `<strong>Hint:</strong> ${q.hint}`;
     $('hintBox').hidden = true;

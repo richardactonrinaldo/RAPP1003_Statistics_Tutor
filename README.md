@@ -7,8 +7,8 @@ It is a static web app (HTML, CSS and plain JavaScript). It needs no server, no 
 
 ## What students do
 
-1. Choose a module (1–13).
-2. Work the question by hand, in Excel or in SPSS. A **Hint** button gives the formula or Excel function.
+1. Choose a module (1–12).
+2. Work the question by hand or in Excel. A **Hint** button gives the formula or Excel function.
 3. **Check each answer as they go.** Every part has its own **Check** button (pressing Enter also works), so students get feedback before moving on. **Check all answers** checks every part at once.
    - The feedback names common mistakes, such as dividing by *n* instead of *n − 1*, using a one-tailed critical value for a two-tailed test, an area above instead of below, or treating draws with replacement as if they were without.
    - A wrong answer is **not** given away: the student gets one more try at that part. After the second wrong try the correct answer is shown. Two-option choices, such as Reject / Fail to reject, get one try.
@@ -28,12 +28,11 @@ Progress (first-try accuracy per part, per module) is saved only in the student'
 | 5 | The Standard Normal Curve | Percentile ranks, area between two scores, score at a percentile |
 | 6 | Correlation and Simple Regression | Pearson *r*, interpretation, slope, intercept, prediction |
 | 7 | Probability Theory | Two-outcome events with independence only: sampling with replacement, independent trials (all, none, exactly one, at least one), two independent events (and, or, neither) |
-| 8 | Introduction to SPSS | Concept questions on Variable/Data View, value labels, Compute, Frequencies, missing values |
-| 9 | Hypothesis Testing and Chi-Square | One-way and two-way χ², and the logic of hypothesis testing (Type I/II errors, α, falsification) |
-| 10 | Hypothesis Testing with Sample Means | CLT, standard error, one- and two-tailed z-tests |
-| 11 | t-test: Single Mean and Paired Means | One-sample and dependent-means t-tests |
-| 12 | t-test: Two Independent Samples | Pooled-variance independent t-test; choosing the right test |
-| 13 | Review | Random mix from Modules 1–12 |
+| 8 | Hypothesis Testing and Chi-Square | One-way and two-way χ², and the logic of hypothesis testing (Type I/II errors, α, falsification) |
+| 9 | Hypothesis Testing with Sample Means | CLT, standard error, one- and two-tailed z-tests |
+| 10 | t-test: Single Mean and Paired Means | One-sample and dependent-means t-tests |
+| 11 | t-test: Two Independent Samples | Pooled-variance independent t-test; choosing the right test |
+| 12 | Review | Random mix from Modules 1–11 |
 
 The z, t and χ² critical values and areas are computed in the browser. They match the printed course tables, and the test suite checks this.
 
@@ -43,7 +42,7 @@ The z, t and χ² critical values and areas are computed in the browser. They ma
 2. Under **Build and deployment**, choose **Deploy from a branch**, set the branch to `main` and the folder to `/ (root)`, then click **Save**.
 3. After a minute, the tutor is live at `https://richardactonrinaldo.github.io/RAPP1003_Statistics_Tutor/`. Post that link on Blackboard.
 
-You can link straight to a module, for example `…/RAPP1003_Statistics_Tutor/#module-9`.
+You can link straight to a module, for example `…/RAPP1003_Statistics_Tutor/#module-8`.
 
 To run it locally, open `index.html` in a browser.
 
