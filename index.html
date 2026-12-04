@@ -36,7 +36,7 @@
         <ol>
           <li><strong>Choose a module</strong> from the list.</li>
           <li><strong>Work the question</strong> by hand, in Excel or in SPSS. Use <em>Hint</em> if you are stuck.</li>
-          <li><strong>Submit your answers.</strong> Each part is marked, with feedback on common mistakes and a full worked solution.</li>
+          <li><strong>Check each answer as you go</strong> with its <em>Check</em> button (or press Enter). A wrong answer gets feedback and one more try; after that the answer is shown. <em>Check all answers</em> checks every part at once, and a full worked solution follows.</li>
         </ol>
         <p class="note">Tips: don&rsquo;t round until your final answer, and give answers to at least 2 decimal places (4 for probabilities). Your progress is saved in this browser only.</p>
         <p class="note">The tutor is for practice. It does not replace your applied tasks or milestone quizzes on Blackboard.</p>
@@ -62,9 +62,8 @@
           <form id="answerForm" novalidate>
             <ol id="qParts" class="parts"></ol>
             <div class="actions">
-              <button type="submit" class="btn primary" id="submitBtn">Submit answers</button>
+              <button type="submit" class="btn primary" id="submitBtn">Check all answers</button>
               <button type="button" class="btn" id="hintBtn" aria-expanded="false" aria-controls="hintBox">Hint</button>
-              <button type="button" class="btn" id="retryBtn" hidden>Try again</button>
               <button type="button" class="btn" id="showBtn" hidden>Show solution</button>
               <button type="button" class="btn ghost" id="newBtn">New question &rarr;</button>
             </div>

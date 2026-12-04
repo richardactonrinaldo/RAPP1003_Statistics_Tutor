@@ -340,51 +340,100 @@
   // Module 7 — Probability
   // =====================================================================
   const m7 = [
-    function jellyBeans() {
-      const c = { red: randInt(4, 12), green: randInt(3, 10), yellow: randInt(2, 9), black: randInt(2, 8) };
-      const N = c.red + c.green + c.yellow + c.black;
-      const pr = c.red / N;
+    function twoOutcomeDraws() {
+      const ctx = pick([
+        { place: 'A hospital ward has', unit: 'patients', yes: 'vaccinated', no: 'not vaccinated' },
+        { place: 'A clinic list has', unit: 'clients', yes: 'a smoker', no: 'a non-smoker' },
+        { place: 'A research sample has', unit: 'participants', yes: 'in the treatment group', no: 'in the control group' },
+        { place: 'A pharmacy bin has', unit: 'vials', yes: 'defective', no: 'not defective' },
+      ]);
+      const N = randInt(12, 30), k = randInt(4, N - 4);
+      const p = k / N, q = 1 - p;
+      const both = (k / N) * ((k - 1) / (N - 1));
+      const neither = ((N - k) / N) * ((N - k - 1) / (N - 1));
+      const one = 1 - both - neither;
       return {
-        title: 'Basic probability: the jelly bean jar',
-        context: '<p>A jar contains jelly beans:</p>' + table(['Colour', 'Count'], Object.entries(c).map(([k, v]) => [k, v]).concat([['<strong>Total</strong>', `<strong>${N}</strong>`]])) +
+        title: 'Two-outcome events: drawing without replacement',
+        context: `<p>${ctx.place} ${N} ${ctx.unit}: ${k} are ${ctx.yes} and ${N - k} are ${ctx.no}. Each one is either ${ctx.yes} or ${ctx.no} — there are only two outcomes.</p>` +
           '<p>Give probabilities as decimals (4 decimals).</p>',
         parts: [
-          { label: 'P(red) on one draw', type: 'num', answer: pr, tol: 0.001 },
-          { label: 'P(not red)', type: 'num', answer: 1 - pr, tol: 0.001 },
-          { label: 'P(red or green) on one draw', type: 'num', answer: (c.red + c.green) / N, tol: 0.001 },
-          { label: 'P(red, then red) drawing twice WITH replacement', type: 'num', answer: pr * pr, tol: 0.001 },
-          { label: 'P(red, then red) drawing twice WITHOUT replacement', type: 'num', answer: (c.red / N) * ((c.red - 1) / (N - 1)), tol: 0.001,
-            mistakes: [{ value: pr * pr, msg: 'That assumes replacement. Without replacement there is one fewer red bean and one fewer bean in total on the second draw.' }] },
+          { label: `P(one randomly chosen is ${ctx.yes})`, type: 'num', answer: p, tol: 0.001 },
+          { label: `P(one randomly chosen is ${ctx.no})`, type: 'num', answer: q, tol: 0.001 },
+          { label: `Two are chosen at random (without replacement): P(both are ${ctx.yes})`, type: 'num', answer: both, tol: 0.001,
+            mistakes: [{ value: p * p, msg: 'That assumes replacement. After the first pick there is one fewer in that group and one fewer in total.' }] },
+          { label: `P(neither is ${ctx.yes})`, type: 'num', answer: neither, tol: 0.001,
+            mistakes: [{ value: q * q, msg: 'That assumes replacement. Update both counts for the second pick.' }] },
+          { label: `P(exactly one of the two is ${ctx.yes})`, type: 'num', answer: one, tol: 0.001,
+            mistakes: [{ value: p * (1 - p), msg: 'That is only one order (yes then no). Exactly one can happen in two orders — add both, or use 1 − P(both) − P(neither).' }] },
         ],
-        hint: 'P(A) = favourable ÷ total. Complement: 1 − P(A). Mutually exclusive "or": add. Independent "and": multiply. Without replacement, update the counts for the second draw.',
+        hint: 'With two outcomes, P(no) = 1 − P(yes). Without replacement, multiply the first probability by the updated second probability. The three results for two picks (both, neither, exactly one) add to 1.',
         solution: [
-          `P(red) = ${c.red} ÷ ${N} = <strong>${fmt(pr, 4)}</strong>; P(not red) = 1 − ${fmt(pr, 4)} = <strong>${fmt(1 - pr, 4)}</strong>`,
-          `P(red or green) = (${c.red} + ${c.green}) ÷ ${N} = <strong>${fmt((c.red + c.green) / N, 4)}</strong>`,
-          `With replacement: (${c.red}/${N})² = <strong>${fmt(pr * pr, 4)}</strong>`,
-          `Without replacement: (${c.red}/${N}) × (${c.red - 1}/${N - 1}) = <strong>${fmt((c.red / N) * ((c.red - 1) / (N - 1)), 4)}</strong>`,
+          `P(${ctx.yes}) = ${k} ÷ ${N} = <strong>${fmt(p, 4)}</strong>; P(${ctx.no}) = 1 − ${fmt(p, 4)} = <strong>${fmt(q, 4)}</strong>`,
+          `P(both) = (${k}/${N}) × (${k - 1}/${N - 1}) = <strong>${fmt(both, 4)}</strong>`,
+          `P(neither) = (${N - k}/${N}) × (${N - k - 1}/${N - 1}) = <strong>${fmt(neither, 4)}</strong>`,
+          `P(exactly one) = 1 − ${fmt(both, 4)} − ${fmt(neither, 4)} = <strong>${fmt(one, 4)}</strong> (or 2 × (${k}/${N}) × (${N - k}/${N - 1}))`,
+        ],
+      };
+    },
+    function independentTrials() {
+      const ctx = pick([
+        { lead: (pc) => `A medication relieves symptoms in ${pc}% of patients.`, who: 'patients', yes: 'responds', none: 'none respond', each: 'Each patient either responds or does not.' },
+        { lead: (pc) => `A rapid test gives a positive result for ${pc}% of people screened.`, who: 'people', yes: 'tests positive', none: 'none test positive', each: 'Each result is either positive or negative.' },
+        { lead: (pc) => `${pc}% of patients miss their follow-up appointment.`, who: 'patients', yes: 'misses', none: 'none miss', each: 'Each patient either misses the appointment or attends.' },
+        { lead: () => 'A fair coin lands heads with probability 0.5.', who: 'tosses', yes: 'is heads', none: 'none are heads', coin: true, each: 'Each toss is either heads or tails.' },
+      ]);
+      const p = ctx.coin ? 0.5 : pick([0.2, 0.3, 0.4, 0.6, 0.7, 0.8]);
+      const n = 3, q = 1 - p;
+      const lead = ctx.lead(round(p * 100));
+      return {
+        title: 'Independent two-outcome trials',
+        context: `<p>${lead} Three ${ctx.who} are observed independently. ${ctx.each}</p><p>Give probabilities as decimals (4 decimals).</p>`,
+        parts: [
+          { label: `P(all three: each one ${ctx.yes})`, type: 'num', answer: p ** n, tol: 0.001 },
+          { label: `P(${ctx.none})`, type: 'num', answer: q ** n, tol: 0.001,
+            mistakes: [{ value: 1 - p ** n, msg: 'That is P(not all three), which includes one or two. "None" means every one fails: (1 − p)³.' }] },
+          { label: 'P(only the first one does, the other two do not)', type: 'num', answer: p * q * q, tol: 0.001 },
+          { label: 'P(exactly one of the three, in any order)', type: 'num', answer: 3 * p * q * q, tol: 0.001,
+            mistakes: [{ value: p * q * q, msg: 'That is one particular order. Exactly one can happen in 3 orders, so multiply by 3.' }] },
+          { label: 'P(at least one of the three)', type: 'num', answer: 1 - q ** n, tol: 0.001,
+            mistakes: [{ value: 3 * p, msg: 'Adding the probabilities double-counts the overlaps. Use 1 − P(none).' }] },
+        ],
+        hint: 'For independent events multiply. "None" = (1 − p)³. "Exactly one" = number of orders × the probability of one order. "At least one" = 1 − P(none).',
+        solution: [
+          `P(all three) = ${p}³ = <strong>${fmt(p ** n, 4)}</strong>`,
+          `P(none) = ${round(q, 2)}³ = <strong>${fmt(q ** n, 4)}</strong>`,
+          `P(first only) = ${p} × ${round(q, 2)} × ${round(q, 2)} = <strong>${fmt(p * q * q, 4)}</strong>`,
+          `P(exactly one) = 3 × ${fmt(p * q * q, 4)} = <strong>${fmt(3 * p * q * q, 4)}</strong>`,
+          `P(at least one) = 1 − ${fmt(q ** n, 4)} = <strong>${fmt(1 - q ** n, 4)}</strong>`,
         ],
       };
     },
     function binomial() {
       const n = randInt(5, 10), p = pick([0.1, 0.2, 0.25, 0.3, 0.4, 0.5, 0.6]);
       const k = randInt(1, n - 1);
-      const pk = S.choose(n, k) * p ** k * (1 - p) ** (n - k);
-      const p0 = (1 - p) ** n;
+      const pmf = (j) => S.choose(n, j) * p ** j * (1 - p) ** (n - j);
+      const pk = pmf(k);
+      let cum = 0; for (let j = 0; j <= k; j++) cum += pmf(j);
+      const p0 = pmf(0);
       return {
         title: 'The binomial distribution',
-        context: `<p>A screening test returns a positive result for ${round(p * 100)}% of patients. ${n} patients are screened independently.</p><p>Give probabilities as decimals (4 decimals).</p>`,
+        context: `<p>A screening test returns a positive result for ${round(p * 100)}% of patients, and each result is either positive or negative. ${n} patients are screened independently.</p><p>Give probabilities as decimals (4 decimals).</p>`,
         parts: [
           { label: 'Expected number of positive results (μ = np)', type: 'num', answer: n * p, tol: 0.01 },
+          { label: 'Standard deviation of the number of positives (σ = √(np(1 − p)))', type: 'num', answer: Math.sqrt(n * p * (1 - p)), tol: 0.01,
+            mistakes: [{ value: n * p * (1 - p), msg: 'That is the variance — take the square root.' }] },
           { label: `P(exactly ${k} positive results)`, type: 'num', answer: pk, tol: 0.001,
             mistakes: [{ value: p ** k * (1 - p) ** (n - k), msg: `You left out the number of combinations, C(${n}, ${k}) = ${S.choose(n, k)}.` }] },
-          { label: 'P(no positive results)', type: 'num', answer: p0, tol: 0.001 },
+          { label: `P(${k} or fewer positive results)`, type: 'num', answer: cum, tol: 0.002,
+            mistakes: [{ value: cum - pk, msg: `"${k} or fewer" includes ${k} itself.` }, { value: 1 - cum, msg: 'That is P(more than ' + k + ').' }] },
           { label: 'P(at least one positive result)', type: 'num', answer: 1 - p0, tol: 0.001 },
         ],
-        hint: 'P(X = k) = C(n, k) pᵏ (1 − p)ⁿ⁻ᵏ. "At least one" = 1 − P(none). In Excel: BINOM.DIST(k, n, p, FALSE).',
+        hint: 'P(X = k) = C(n, k) pᵏ (1 − p)ⁿ⁻ᵏ. "k or fewer" adds P(0) through P(k). "At least one" = 1 − P(none). In Excel: BINOM.DIST(k, n, p, FALSE) for exactly k, TRUE for k or fewer.',
         solution: [
-          `μ = ${n} × ${p} = <strong>${fmt(n * p)}</strong>`,
+          `μ = ${n} × ${p} = <strong>${fmt(n * p)}</strong>; σ = √(${n} × ${p} × ${round(1 - p, 2)}) = <strong>${fmt(Math.sqrt(n * p * (1 - p)), 3)}</strong>`,
           `P(X = ${k}) = C(${n},${k}) × ${p}^${k} × ${round(1 - p, 2)}^${n - k} = ${S.choose(n, k)} × ${fmt(p ** k, 6)} × ${fmt((1 - p) ** (n - k), 6)} = <strong>${fmt(pk, 4)}</strong>`,
-          `P(X = 0) = ${round(1 - p, 2)}^${n} = <strong>${fmt(p0, 4)}</strong>; P(X ≥ 1) = 1 − ${fmt(p0, 4)} = <strong>${fmt(1 - p0, 4)}</strong>`,
+          'P(X ≤ ' + k + ') = ' + Array.from({ length: k + 1 }, (_, j) => fmt(pmf(j), 4)).join(' + ') + ` = <strong>${fmt(cum, 4)}</strong>`,
+          `P(X ≥ 1) = 1 − ${round(1 - p, 2)}^${n} = 1 − ${fmt(p0, 4)} = <strong>${fmt(1 - p0, 4)}</strong>`,
         ],
       };
     },
@@ -392,8 +441,8 @@
       const tp = randInt(20, 60), fn = randInt(3, 15), fp = randInt(20, 80), tn = randInt(300, 800);
       const N = tp + fn + fp + tn;
       return {
-        title: 'Joint and conditional probability',
-        context: '<p>A new rapid test was evaluated on a group of patients:</p>' +
+        title: 'Two binary variables: joint and conditional probability',
+        context: '<p>A new rapid test was evaluated on a group of patients. Both variables are binary: the test is positive or negative, and the patient has the condition or not.</p>' +
           table(['', 'Has condition', 'No condition', 'Total'], [
             ['Test positive', tp, fp, tp + fp], ['Test negative', fn, tn, fn + tn], ['Total', tp + fn, fp + tn, N]]) +
           '<p>Give probabilities as decimals (4 decimals).</p>',
@@ -401,6 +450,7 @@
           { label: 'P(has condition)', type: 'num', answer: (tp + fn) / N, tol: 0.001 },
           { label: 'P(test positive AND has condition)', type: 'num', answer: tp / N, tol: 0.001 },
           { label: 'P(test positive | has condition) — sensitivity', type: 'num', answer: tp / (tp + fn), tol: 0.001 },
+          { label: 'P(test negative | no condition) — specificity', type: 'num', answer: tn / (fp + tn), tol: 0.001 },
           { label: 'P(has condition | test positive)', type: 'num', answer: tp / (tp + fp), tol: 0.001,
             mistakes: [{ value: tp / (tp + fn), msg: 'That is P(positive | condition). Here the given (the "|") is a positive test, so divide by the total who tested positive.' }] },
         ],
@@ -408,7 +458,7 @@
         solution: [
           `P(condition) = ${tp + fn} ÷ ${N} = <strong>${fmt((tp + fn) / N, 4)}</strong>`,
           `P(positive and condition) = ${tp} ÷ ${N} = <strong>${fmt(tp / N, 4)}</strong>`,
-          `P(positive | condition) = ${tp} ÷ ${tp + fn} = <strong>${fmt(tp / (tp + fn), 4)}</strong>`,
+          `Sensitivity = ${tp} ÷ ${tp + fn} = <strong>${fmt(tp / (tp + fn), 4)}</strong>; specificity = ${tn} ÷ ${fp + tn} = <strong>${fmt(tn / (fp + tn), 4)}</strong>`,
           `P(condition | positive) = ${tp} ÷ ${tp + fp} = <strong>${fmt(tp / (tp + fp), 4)}</strong>`,
         ],
       };
@@ -744,7 +794,7 @@
     { id: 4, title: 'Standardized Scores', objective: 'Standardize and transform scores.', gens: m4 },
     { id: 5, title: 'The Standard Normal Curve', objective: 'Use z-scores and the standard normal curve to find areas and percentiles.', gens: m5 },
     { id: 6, title: 'Correlation and Simple Regression', objective: 'Explain and calculate correlation and simple regression.', gens: m6 },
-    { id: 7, title: 'Probability Theory', objective: 'Apply the fundamentals of probability theory, including the binomial distribution.', gens: m7 },
+    { id: 7, title: 'Probability Theory', objective: 'Apply probability theory to two-outcome (binary) events, including the binomial distribution.', gens: m7 },
     { id: 8, title: 'Introduction to SPSS', objective: 'Create and manage an SPSS data file.', gens: m8 },
     { id: 9, title: 'Hypothesis Testing and Chi-Square', objective: 'Explain the logic of hypothesis testing and complete one-way and two-way chi-square tests.', gens: m9 },
     { id: 10, title: 'Hypothesis Testing with Sample Means', objective: 'Apply the Central Limit Theorem and the z-test.', gens: m10 },
