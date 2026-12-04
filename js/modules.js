@@ -217,13 +217,11 @@
           { label: `z-score for a raw score of ${x} (2 decimals)`, type: 'num', answer: z, tol: 0.01,
             mistakes: [{ value: (mu - x) / sd, msg: 'Check the sign: z = (X − μ) ÷ σ.' }] },
           { label: `Raw score for a person with z = ${z2}`, type: 'num', answer: x2, tol: 0.05 },
-          { label: `T-score (mean 50, SD 10) for the raw score of ${x}`, type: 'num', answer: 50 + 10 * z, tol: 0.1 },
         ],
-        hint: 'z = (X − μ) ÷ σ. Rearranged: X = μ + zσ. A T-score is 50 + 10z.',
+        hint: 'z = (X − μ) ÷ σ. Rearranged: X = μ + zσ.',
         solution: [
           `z = (${x} − ${mu}) ÷ ${sd} = <strong>${fmt(z)}</strong>`,
           `X = ${mu} + (${z2})(${sd}) = <strong>${fmt(x2)}</strong>`,
-          `T = 50 + 10(${fmt(z, 4)}) = <strong>${fmt(50 + 10 * z, 1)}</strong>`,
         ],
       };
     },

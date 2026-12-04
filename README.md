@@ -24,7 +24,7 @@ Progress (first-try accuracy per part, per module) is saved only in the student'
 | 1 | Frequency Distributions | Frequency, relative and cumulative frequency; levels of measurement; choosing a chart |
 | 2 | Measures of Central Tendency | Mean, median, mode; adding or removing a value from a mean |
 | 3 | Measures of Data Dispersion | Range, population and sample variance and SD, with a worked deviation table |
-| 4 | Standardized Scores | z-scores, raw scores from z, T-scores, comparing scores across tests |
+| 4 | Standardized Scores | z-scores, raw scores from z, comparing scores across tests |
 | 5 | The Standard Normal Curve | Percentile ranks, area between two scores, score at a percentile |
 | 6 | Correlation and Simple Regression | Pearson *r*, interpretation, slope, intercept, prediction |
 | 7 | Probability Theory | Two-outcome events with independence only: sampling with replacement, independent trials (all, none, exactly one, at least one), two independent events (and, or, neither) |
