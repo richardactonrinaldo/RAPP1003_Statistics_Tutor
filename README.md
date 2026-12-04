@@ -10,7 +10,7 @@ It is a static web app (HTML, CSS and plain JavaScript). It needs no server, no 
 1. Choose a module (1–13).
 2. Work the question by hand, in Excel or in SPSS. A **Hint** button gives the formula or Excel function.
 3. **Check each answer as they go.** Every part has its own **Check** button (pressing Enter also works), so students get feedback before moving on. **Check all answers** checks every part at once.
-   - The feedback names common mistakes, such as dividing by *n* instead of *n − 1*, using a one-tailed critical value for a two-tailed test, an area above instead of below, assuming replacement, or forgetting C(*n*, *k*).
+   - The feedback names common mistakes, such as dividing by *n* instead of *n − 1*, using a one-tailed critical value for a two-tailed test, an area above instead of below, or treating draws with replacement as if they were without.
    - A wrong answer is **not** given away: the student gets one more try at that part. After the second wrong try the correct answer is shown. Two-option choices, such as Reject / Fail to reject, get one try.
    - **Show solution** reveals all answers and the step-by-step worked solution at any time. It opens automatically once every part is finished.
 4. Choose **New question** to practise again with new numbers.
@@ -27,7 +27,7 @@ Progress (first-try accuracy per part, per module) is saved only in the student'
 | 4 | Standardized Scores | z-scores, raw scores from z, T-scores, comparing scores across tests |
 | 5 | The Standard Normal Curve | Percentile ranks, area between two scores, score at a percentile |
 | 6 | Correlation and Simple Regression | Pearson *r*, interpretation, slope, intercept, prediction |
-| 7 | Probability Theory | Two-outcome (binary) events only: drawing without replacement, independent trials, the binomial distribution (exact, cumulative, mean and SD), sensitivity/specificity from a 2×2 table |
+| 7 | Probability Theory | Two-outcome events with independence only: sampling with replacement, independent trials (all, none, exactly one, at least one), two independent events (and, or, neither) |
 | 8 | Introduction to SPSS | Concept questions on Variable/Data View, value labels, Compute, Frequencies, missing values |
 | 9 | Hypothesis Testing and Chi-Square | One-way and two-way χ², and the logic of hypothesis testing (Type I/II errors, α, falsification) |
 | 10 | Hypothesis Testing with Sample Means | CLT, standard error, one- and two-tailed z-tests |
