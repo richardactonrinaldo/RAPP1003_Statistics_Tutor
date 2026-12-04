@@ -225,6 +225,67 @@
         ],
       };
     },
+    function bellFromSummary() {
+      return retry(() => {
+        const mu = randInt(52, 68), sd = randInt(8, 15);
+        const newM = pick([70, 72, 75]), newS = pick([8, 10, 12]);
+        const x1 = mu + randInt(-sd, Math.round(1.8 * sd));
+        const x2 = mu + randInt(-2 * sd, -3);
+        if (x1 === mu || x2 <= 0) return null;
+        const z1 = (x1 - mu) / sd, z2 = (x2 - mu) / sd;
+        return {
+          title: 'Belling grades',
+          context: `<p>A class’s final grades have a mean of ${mu} and a standard deviation of ${sd}. The instructor decides to bell the grades to a new mean of ${newM} and a new standard deviation of ${newS}.</p>`,
+          parts: [
+            { label: `z-score for a student with a grade of ${x1} (2 decimals)`, type: 'num', answer: z1, tol: 0.01 },
+            { label: `Belled grade for that student (2 decimals)`, type: 'num', answer: newM + z1 * newS, tol: 0.1,
+              mistakes: [{ value: x1 + (newM - mu), msg: 'Shifting every grade by the change in mean ignores the new standard deviation. Convert to z first, then use New grade = new mean + z × new SD.' }] },
+            { label: `Belled grade for a student who earned ${x2} (2 decimals)`, type: 'num', answer: newM + z2 * newS, tol: 0.1 },
+            { label: `Belled grade for a student who earned exactly the class mean (${mu})`, type: 'num', answer: newM, tol: 0.01 },
+          ],
+          hint: 'Belling keeps each student’s z-score. Find z = (X − mean) ÷ SD with the original mean and SD, then New grade = new mean + z × new SD.',
+          solution: [
+            `z = (${x1} − ${mu}) ÷ ${sd} = ${fmt(z1, 4)}; belled grade = ${newM} + (${fmt(z1, 4)})(${newS}) = <strong>${fmt(newM + z1 * newS)}</strong>`,
+            `z = (${x2} − ${mu}) ÷ ${sd} = ${fmt(z2, 4)}; belled grade = ${newM} + (${fmt(z2, 4)})(${newS}) = <strong>${fmt(newM + z2 * newS)}</strong>`,
+            `A grade at the class mean has z = 0, so its belled grade is the new mean: <strong>${newM}</strong>.`,
+          ],
+        };
+      });
+    },
+    function bellFromData() {
+      return retry(() => {
+        const n = randInt(6, 8);
+        const data = randData(n, 40, 85);
+        const sd = S.sampSD(data);
+        if (sd < 4) return null;
+        const m = S.mean(data);
+        const k = randInt(1, n);
+        const x = data[k - 1];
+        const newM = pick([70, 72, 75]), newS = pick([8, 10]);
+        const z = (x - m) / sd;
+        const zPop = (x - m) / S.popSD(data);
+        return {
+          title: 'Belling grades from a set of scores',
+          context: `<p>Final grades for ${n} students:</p>` +
+            table(['Student', 'Grade'], data.map((g, i) => [i + 1, g])) +
+            `<p>The instructor bells the grades to a new mean of ${newM} and a new standard deviation of ${newS}. Use the sample standard deviation.</p>`,
+          parts: [
+            { label: 'Mean of the original grades (2 decimals)', type: 'num', answer: m, tol: 0.01 },
+            { label: 'Sample standard deviation of the original grades (2 decimals)', type: 'num', answer: sd, tol: Math.max(0.01, sd * 0.005),
+              mistakes: [{ value: S.popSD(data), msg: 'That is the population SD (divide by n). This question uses the sample SD (n − 1).' }] },
+            { label: `z-score for student ${k} (2 decimals)`, type: 'num', answer: z, tol: 0.01 },
+            { label: `Belled grade for student ${k} (2 decimals)`, type: 'num', answer: newM + z * newS, tol: 0.1,
+              mistakes: [{ value: newM + zPop * newS, msg: 'You used the population SD to find z. Use the sample SD.' }] },
+          ],
+          hint: 'Find the mean and sample SD of the grades, convert the student’s grade to z, then New grade = new mean + z × new SD.',
+          solution: [
+            `Mean = ${S.sum(data)} ÷ ${n} = <strong>${fmt(m)}</strong>; s = <strong>${fmt(sd)}</strong>`,
+            `z = (${x} − ${fmt(m, 4)}) ÷ ${fmt(sd, 4)} = <strong>${fmt(z)}</strong>`,
+            `Belled grade = ${newM} + (${fmt(z, 4)})(${newS}) = <strong>${fmt(newM + z * newS)}</strong>`,
+          ],
+        };
+      });
+    },
     function compareScores() {
       return retry(() => {
         const a = { name: 'Statistics', mu: randInt(55, 75), sd: randInt(6, 12) };
@@ -740,7 +801,7 @@
     { id: 1, title: 'Frequency Distributions', objective: 'Evaluate basic methods of visually displaying data distributions and avoid distortion in charts and graphs.', gens: m1 },
     { id: 2, title: 'Measures of Central Tendency', objective: 'Calculate and assess measures of central tendency used to describe sets of data.', gens: m2 },
     { id: 3, title: 'Measures of Data Dispersion', objective: 'Calculate and assess measures of dispersion used to describe distributions of data.', gens: m3 },
-    { id: 4, title: 'Standardized Scores', objective: 'Standardize and transform scores.', gens: m4 },
+    { id: 4, title: 'Standardized Scores', objective: 'Standardize and transform scores, including belling grades to a new mean and standard deviation.', gens: m4 },
     { id: 5, title: 'The Standard Normal Curve', objective: 'Use z-scores and the standard normal curve to find areas and percentiles.', gens: m5 },
     { id: 6, title: 'Correlation and Simple Regression', objective: 'Explain and calculate correlation and simple regression.', gens: m6 },
     { id: 7, title: 'Probability Theory', objective: 'Apply probability theory to two-outcome events: sampling with replacement and independent trials.', gens: m7 },
